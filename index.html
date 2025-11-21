@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aya Magdy | Software Developer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Modern CSS Setup --- */
+        :root {
+            --bg-color: #0b1120;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary: #38bdf8;
+            --secondary: #818cf8;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.1) 0%, transparent 40%);
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: rgba(11, 17, 32, 0.8);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+        
+        nav ul { list-style: none; display: flex; gap: 30px; }
+        nav a { text-decoration: none; color: var(--text-main); font-weight: 500; transition: 0.3s; position: relative; }
+        nav a:hover { color: var(--primary); }
+        nav a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--gradient); transition: 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h2 { font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; font-weight: 500; }
+        
+        .hero h1 { 
+            font-size: 4rem; 
+            line-height: 1.1; 
+            margin-bottom: 15px; 
+            font-weight: 700;
+        }
+        
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .uni { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 30px; letter-spacing: 0.5px; }
+
+        .btn-group { display: flex; gap: 15px; }
+        
+        .btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5); }
+        
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: rgba(56, 189, 248, 0.05); }
+
+        /* --- Education Card --- */
+        .section { padding: 80px 10%; }
+        .section-title { 
+            text-align: center; font-size: 2.2rem; margin-bottom: 50px; 
+            position: relative; display: inline-block; left: 50%; transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: ''; display: block; width: 60%; height: 4px; background: var(--gradient);
+            margin: 10px auto 0; border-radius: 5px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            transition: 0.4s;
+        }
+        .glass-card:hover { transform: translateY(-5px); border-color: rgba(56, 189, 248, 0.3); }
+        
+        .glass-card h3 { font-size: 1.8rem; margin-bottom: 5px; }
+        .glass-card h4 { color: var(--primary); font-size: 1.3rem; margin-bottom: 15px; }
+        .glass-card .date { 
+            display: inline-block; background: rgba(255,255,255,0.05); padding: 5px 15px; 
+            border-radius: 20px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; 
+        }
+
+        /* --- Skills Grid --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+        .skill-box:hover { background: rgba(255, 255, 255, 0.05); transform: translateY(-5px); }
+        
+        .skill-box h3 { color: var(--text-muted); font-size: 1rem; margin-bottom: 15px; border-left: 3px solid var(--primary); padding-left: 10px; }
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag {
+            background: rgba(56, 189, 248, 0.1); color: var(--primary);
+            padding: 8px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+        }
+
+        /* --- Contact Section --- */
+        .contact-wrapper {
+            display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 30px;
+        }
+        .social-btn {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .social-btn:hover {
+            color: white; transform: scale(1.1) rotate(5deg);
+        }
+        .social-btn.linkedin:hover { background: #0077b5; border-color: #0077b5; }
+        .social-btn.github:hover { background: #333; border-color: #333; }
+        .social-btn.email:hover { background: #ea4335; border-color: #ea4335; }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 40px; font-size: 0.9rem; color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05); margin-top: 50px;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Simplified for single file */
+            .header { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Aya Magdy</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Hello, I'm</h2>
+        <h1><span>Aya Magdy</span></h1>
+        <p class="uni" style="font-size: 1.5rem; color: white;">Software Development Student</p>
+        <p class="uni">Benha National University | Class of 2028</p>
+        
+        <div class="btn-group">
+            <a href="#contact" class="btn btn-primary">
+                Contact Me <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#skills" class="btn btn-outline">My Skills</a>
+        </div>
+    </section>
+
+    <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="glass-card">
+            <i class="fas fa-graduation-cap" style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+            <h3>Computer Science</h3>
+            <h4>Benha National University</h4>
+            <span class="date">Expected Graduation: June 2028</span>
+            <p>Specializing in <strong>Software Development</strong>. Building strong foundations in Data Structures, Algorithms, OOP.</p>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-box">
+                <h3><i class="fas fa-code"></i> Languages</h3>
+                <div class="tags">
+                    <span class="tag">C++</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3><i class="fas fa-brain"></i> Core Concepts</h3>
+                <div class="tags">
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Algorithms</span>
+                    <span class="tag">OOP</span>
+                    <span class="tag">Problem Solving</span>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3><i class="fas fa-tools"></i> Tools</h3>
+                <div class="tags">
+                    <span class="tag">Git</span>
+                    <span class="tag">GitHub</span>
+                    <span class="tag">VS Code</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" style="text-align: center;">
+        <h2 class="section-title">Let's Connect</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">Feel free to reach out for collaborations or opportunities.</p>
+        
+        <div class="contact-wrapper">
+            <a href="https://www.linkedin.com/in/aya-magdy-swe" target="_blank" class="social-btn linkedin" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            
+            <a href="https://github.com/ayamagdy-11" target="_blank" class="social-btn github" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            
+            <a href="mailto:ayamagdyi573@gmail.com" class="social-btn email" title="Email Me">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Built by <strong>Aya Magdy</strong> © 2025</p>
+    </footer>
+
+</body>
+</html>
